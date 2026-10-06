@@ -71,10 +71,16 @@ EOF
   `SCALE=` env var does this correctly; don't hand-rebuild the chain with scale
   last. Found 2026-07-21 on the OpenShell demo v9→v10 after the user asked to
   check for "any unusual texture, no matter how small."
-- **`finish.sh` adds texture to a Remotion explainer.** The raw render's flat navy
-  is clean. After a `brand` pass it showed grain (`GRAIN=2`) and, with `GRAIN=0`,
-  blotchy streaks from the grade + deband + CRF 18 re-encode. Ship the raw
-  `--crf=10` render (2026-10-06, product overview explainer).
+- **Full-range video looks grainy and dark in some players.** Remotion's JPEG frame
+  path writes `yuvj420p` (full range, bt470bg). The user's Windows player ignored the
+  range tag and decoded it as limited, so navy #0D1B2A showed as (0,13,30): crushed,
+  with the noise amplified (2026-10-06, product overview explainer). Deliver
+  limited-range BT.709 `yuv420p` (the template's `remotion.config.ts` does; finish.sh
+  now always does) and gate on `scripts/qa_color.py`. Diagnose a look complaint from the
+  pixels the user actually sees (their screenshot), not from your own decode.
+- **swscale does not convert the YUV matrix.** `scale=out_color_matrix=bt709` on a
+  yuv-to-yuv pass changes the range but leaves BT.601 values, which then decode a few
+  levels dark under a BT.709 tag. Use `zscale=matrixin=...:matrix=709:range=limited`.
 - **Multiple separate encode passes compound artifacts** — chaining independent
   ffmpeg runs (grade pass → scale pass → concat pass) each re-quantizes the
   image, most visible as mottling on anti-aliased edges (rounded window

@@ -44,8 +44,11 @@ background); the toolkit ships it pre-rendered as `assets/trustabl-intro.mp4`.
 at 3840x2160). Keep concurrency at 2 on Windows: higher values crash ffmpeg at DLL
 init. A 4K60 render runs ~30 min for ~4 min of video, so start it in the background.
 QA with stills first, then render once. **The render is the deliverable:** do not run the
-toolkit's `finish.sh` on it. Its grade, deband and re-encode put grain or blotchy streaks
-on the flat background that the raw `--crf=10` render does not have.
+toolkit's `finish.sh` on it. `remotion.config.ts` renders PNG frames in limited-range
+BT.709 and tags the H.264 stream, because JPEG frames came out full range and looked
+crushed and grainy in the user's player. Check the file before you hand it over:
+`python <toolkit>/scripts/qa_color.py out/explainer.mp4 --hex 0D1B2A` must PASS. Keep the
+faint dot grid in `Bg`; it is wanted.
 
 **Skins:** navy is the default. `REMOTION_SKIN=light` selects the original light
 skin (same token names in `src/brand.ts`); anything else throws.

@@ -50,8 +50,8 @@ The grade is the brand profile's `grade` block, applied by `finish.sh` in `brand
 `brightness=-0.02` and made every video read dark. Recorded footage (terminal, screen
 capture) gets **no** grade: `finish.sh ... demo`. A Remotion explainer gets no finish
 pass at all: its colours come from `src/brand.ts`, and the raw `--crf=10` render is the
-deliverable (a grade + deband re-encode left blotchy streaks on its flat navy, even with
-no grain; 2026-10-06).
+deliverable. Every delivery is limited-range BT.709 `yuv420p`; a full-range file looks
+crushed and grainy in players that ignore the range tag (`scripts/qa_color.py` checks).
 
 ## 5. Effects "restraint budget"
 

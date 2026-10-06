@@ -37,12 +37,34 @@ QA with `npx remotion still ... --scale=0.5`, then
 no outro: the default shape; `Explainer` adds the branded outro).
 4K: `--scale=1.5 --crf=10 --concurrency=2`, started in the background.
 
-**Deliver that render as is.** Do not run `finish.sh` on a Remotion explainer, in either
-mode. The CSS background is already band-free, so a finish pass only adds damage: on the
-2026-10-06 product overview, `GRAIN=2` put visible grain on the flat navy, and `GRAIN=0`
-(the grade + deband + a `FAST=1` CRF 18 re-encode) still left blotchy streaks the user
-called a "weird texture", while the raw `--crf=10` render was clean. Put colour decisions
-in `src/brand.ts` instead.
+**Deliver that render as is, in limited-range BT.709.** Do not run `finish.sh` on a
+Remotion explainer: the CSS background is already band-free, the colours belong in
+`src/brand.ts`, and `GRAIN=2` only adds grain. Then check it:
+```bash
+python scripts/qa_color.py out/explainer.mp4 --hex 0D1B2A   # exit 0 = PASS
+```
+It fails unless ffprobe reads `yuv420p`, `color_range=tv`, `color_space=bt709`, and a
+patch of the side gutter decodes to the paper colour (within 2 levels).
+
+Why: the template used to render JPEG frames, which Remotion encodes as FULL-range
+`yuvj420p` tagged bt470bg. On 2026-10-06 the user's Windows player ignored that tag and
+decoded the product overview as limited range: paper #0D1B2A (13,27,42) showed as
+(0,13,30), exactly (v-16)*255/219, crushed navy with amplified noise that read as grain
+and dark corners. That was the "weird texture", not the dots and not finish.sh alone
+(finish.sh passed the full range through, so removing it changed nothing). The template's
+`remotion.config.ts` now sets PNG frames and `setColorSpace('bt709')`, and its ffmpeg
+override stamps BT.709 primaries, transfer, matrix and the limited-range flag into the
+H.264 stream (lossless), so a plain `npx remotion render` comes out right. PNG frames cost
+about 12% more render time. An older render that is already limited range but missing
+tags can be retagged losslessly:
+```bash
+ffmpeg -i in.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out.mp4
+```
+Never retag a full-range (`yuvj420p`) file that way: its values are still full range.
+Re-render it with the current config, or run it through finish.sh, which converts it.
+
+**Keep the dot grid in `Bg`.** It was wrongly blamed for the texture once; the user asked
+for the "vague dots" to stay.
 
 ## Pacing
 The template's defaults are the pace the user accepted on 2026-10-06 after calling the

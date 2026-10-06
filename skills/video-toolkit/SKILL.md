@@ -95,7 +95,11 @@ via `w(id, phrase)`). Read its "check:" lines: slow Kokoro blurs some words, so 
 those lines and re-voice. Author `src/specs.tsx`. QA with
 `npx remotion still` first, then render `ExplainerWorking` (IntroA + sections, no outro).
 4K: `--scale=1.5 --crf=10 --concurrency=2`, in the background (about 30 min per 4 min).
-That render is the deliverable: no `finish.sh` pass (see Finishing).
+That render is the deliverable: no `finish.sh` pass (see Finishing). The template's
+`remotion.config.ts` renders PNG frames in limited-range BT.709 and tags the file; keep it.
+Gate delivery on `python scripts/qa_color.py out/explainer.mp4 --hex 0D1B2A` (exit 0):
+the tags must read yuv420p / tv / bt709 and the background must decode to the brand hex.
+Keep the faint dot grid in `Bg`: the user wants it.
 Detail: `references/13-remotion-diagrams.md` and the template README.
 
 ## Real Claude Code session
@@ -117,11 +121,13 @@ GRADE="$(python scripts/brand_config.py grade <p>)" bash scripts/finish.sh intro
   clear. The user rejected grain and vignette on narrated terminal footage.
 - `brand` mode for Pillow motion graphics (brand intros, banners): deband + the
   profile's grade + light grain + a soft vignette.
-- **Never finish a Remotion explainer.** Deliver the raw `--crf=10` render. Its flat navy
-  background is already band-free, and every finish pass made it worse: `GRAIN=2` left
-  visible grain, and even `GRAIN=0` (grade + deband + the `FAST=1` re-encode at CRF 18)
-  left blotchy streaks the user called a "weird texture" (2026-10-06). The grade
-  belongs in `src/brand.ts`.
+- **Never finish a Remotion explainer.** Deliver the raw `--crf=10` render; its colours
+  belong in `src/brand.ts`. The "weird texture" the user saw on 2026-10-06 was full-range
+  video: Remotion's JPEG frame path wrote `yuvj420p`, their Windows player decoded it as
+  limited range, and the navy #0D1B2A came out (0,13,30), dark and noisy. finish.sh kept
+  it full range, so finishing never fixed it, and `GRAIN=2` added real grain on top.
+- Every finish.sh output is limited-range BT.709 `yuv420p`, tagged, whatever the source
+  (zscale converts range and matrix). Check a delivery with `scripts/qa_color.py`.
 - Over ~2 minutes or at 4K pass `FAST=1`. Unknown modes are rejected.
 
 ## Long jobs

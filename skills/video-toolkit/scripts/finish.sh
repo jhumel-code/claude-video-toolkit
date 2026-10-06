@@ -6,7 +6,7 @@
 #   See references/10-style-guide.md. Mode choice: `demo` for anything recorded
 #   (terminal, screen capture), `brand` for Pillow motion graphics (intros,
 #   banners). Never run it on a Remotion explainer: its raw render is the
-#   deliverable, and this pass adds visible texture to its flat background.
+#   deliverable. Output is always limited-range BT.709 yuv420p, tagged.
 #   Over ~2 min or at 4K, pass FAST=1 and run it in the background: a 4K60
 #   pass can take close to an hour.
 #
@@ -62,7 +62,19 @@ STEPS+=("$DEBAND")
 [ -n "$GRAIN" ] && [ "$GRAIN" != "0" ] && STEPS+=("noise=c0s=${GRAIN}:c0f=t+u")
 [ -n "$GRADE" ] && STEPS+=("$GRADE")
 [ -n "$VIG" ] && STEPS+=("vignette=${VIG}")
-STEPS+=("format=yuv420p")
+# Always deliver limited-range BT.709 yuv420p, tagged (COLOR below). A full-range source
+# (Remotion's JPEG frame path writes yuvj420p) used to pass straight through, and a player
+# that ignores the range tag decodes it crushed: the template's #0D1B2A navy showed as
+# (0,13,30), dark and noisy, on the user's Windows player (2026-10-06). zscale, not scale:
+# swscale converts the range but not the matrix, which left the navy 3 levels dark.
+# Untagged sources (VHS, Pillow frames through ffmpeg) are BT.601 limited, ffmpeg's default.
+SRC=$(ffprobe -v error -select_streams v:0 -show_entries stream=color_space,color_range -of default=nw=1 "$IN" \
+  2>/dev/null | tr -d '\r' || true)
+case "$SRC" in *color_space=bt709*) MIN=709;; *color_space=bt2020nc*) MIN=2020_ncl;; *) MIN=470bg;; esac
+case "$SRC" in *color_range=pc*) RIN=full;; *) RIN=limited;; esac
+STEPS+=("zscale=matrixin=${MIN}:rangein=${RIN}:matrix=709:range=limited"
+        "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv" "format=yuv420p")
+COLOR=(-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709)
 VF=$(IFS=,; echo "${STEPS[*]}")
 
 if [ "${DRYRUN:-0}" = "1" ]; then echo "VF=$VF"; exit 0; fi
@@ -73,13 +85,13 @@ AOPT=(); [ -n "$HASAUDIO" ] && AOPT=(-c:a copy)
 # high-resolution finishing pass completes in reasonable time.
 if [ "${FAST:-0}" = "1" ]; then
   ffmpeg -nostdin -v error -y -i "$IN" -vf "$VF" \
-    -c:v libx264 -preset medium -crf "$CRF" -pix_fmt yuv420p \
+    -c:v libx264 -preset medium -crf "$CRF" -pix_fmt yuv420p "${COLOR[@]}" \
     "${AOPT[@]}" "$OUT"
 else
   ffmpeg -nostdin -v error -y -i "$IN" -vf "$VF" \
     -threads 1 -fflags +bitexact \
     -c:v libx264 -x264-params "threads=1:sliced-threads=0" \
-    -preset slow -crf "$CRF" -pix_fmt yuv420p \
+    -preset slow -crf "$CRF" -pix_fmt yuv420p "${COLOR[@]}" \
     "${AOPT[@]}" "$OUT"
 fi
 echo "finished ($MODE) -> $OUT  ($(stat -c%s "$OUT") bytes)"

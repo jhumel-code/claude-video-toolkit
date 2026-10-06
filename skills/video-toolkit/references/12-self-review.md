@@ -84,6 +84,18 @@ respelling is the one lever that works on every engine). When review flags
 spoken text changed are re-synthesized (the TTS cache is keyed by it). See
 `06-voice-models.md`.
 
+## Colour check on the delivered file
+
+review.sh judges the body, not how a player decodes the final file. Run this last, on
+what you hand over (a Remotion render, or a finish.sh output), and gate on its exit code:
+```bash
+python scripts/qa_color.py final.mp4 --hex 0D1B2A     # the template's navy paper
+```
+It fails unless ffprobe reads `yuv420p`, `color_range=tv`, `color_space=bt709`, and a flat
+background patch (default: near the bottom-left corner, mid-video; `--patch x,y,w,h` and
+`--at` to move it) decodes within 2 levels of the design hex. A full-range file passes your
+own decode but looks crushed and grainy in players that ignore the range tag (2026-10-06).
+
 ## Honest limit
 
 ASR cannot truly *hear* pronunciation - Whisper may silently auto-correct a mangled word, so
