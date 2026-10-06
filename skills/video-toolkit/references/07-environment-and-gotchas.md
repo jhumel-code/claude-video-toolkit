@@ -71,6 +71,10 @@ EOF
   `SCALE=` env var does this correctly; don't hand-rebuild the chain with scale
   last. Found 2026-07-21 on the OpenShell demo v9→v10 after the user asked to
   check for "any unusual texture, no matter how small."
+- **`finish.sh` adds texture to a Remotion explainer.** The raw render's flat navy
+  is clean. After a `brand` pass it showed grain (`GRAIN=2`) and, with `GRAIN=0`,
+  blotchy streaks from the grade + deband + CRF 18 re-encode. Ship the raw
+  `--crf=10` render (2026-10-06, product overview explainer).
 - **Multiple separate encode passes compound artifacts** — chaining independent
   ffmpeg runs (grade pass → scale pass → concat pass) each re-quantizes the
   image, most visible as mottling on anti-aliased edges (rounded window

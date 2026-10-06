@@ -43,7 +43,9 @@ background); the toolkit ships it pre-rendered as `assets/trustabl-intro.mp4`.
 **4K delivery:** `--scale=1.5 --crf=10 --concurrency=2` (renders the 2560x1440 canvas
 at 3840x2160). Keep concurrency at 2 on Windows: higher values crash ffmpeg at DLL
 init. A 4K60 render runs ~30 min for ~4 min of video, so start it in the background.
-QA with stills first, then render once.
+QA with stills first, then render once. **The render is the deliverable:** do not run the
+toolkit's `finish.sh` on it. Its grade, deband and re-encode put grain or blotchy streaks
+on the flat background that the raw `--crf=10` render does not have.
 
 **Skins:** navy is the default. `REMOTION_SKIN=light` selects the original light
 skin (same token names in `src/brand.ts`); anything else throws.

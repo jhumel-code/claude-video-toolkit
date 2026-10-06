@@ -4,7 +4,9 @@
 #   optional film-grain -> optional brand grade -> optional vignette ->
 #   bit-exact single-thread x264 encode.
 #   See references/10-style-guide.md. Mode choice: `demo` for anything recorded
-#   (terminal, screen capture), `brand` for motion graphics (intros, banners).
+#   (terminal, screen capture), `brand` for Pillow motion graphics (intros,
+#   banners). Never run it on a Remotion explainer: its raw render is the
+#   deliverable, and this pass adds visible texture to its flat background.
 #   Over ~2 min or at 4K, pass FAST=1 and run it in the background: a 4K60
 #   pass can take close to an hour.
 #

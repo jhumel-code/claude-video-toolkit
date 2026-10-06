@@ -43,8 +43,8 @@ D) BRAND INTRO / BANNER  (brands without an official intro)
 - **Loudness:** `loudnorm I=-17` for narration, `I=-15` for a music-bed intro.
 - **Bookends:** a brand with an official intro (`intro_clip`) always opens with it;
   terminal demos have no outro.
-- **Finish:** `demo` mode (deband only) for recorded footage, `brand` mode for motion
-  graphics.
+- **Finish:** `demo` mode (deband only) for recorded footage, `brand` mode for Pillow
+  motion graphics. Remotion explainers ship as the raw render, unfinished.
 
 ## Core ffmpeg recipes (load-bearing)
 

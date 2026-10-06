@@ -48,14 +48,17 @@ The grade is the brand profile's `grade` block, applied by `finish.sh` in `brand
 (`GRADE="$(python scripts/brand_config.py grade <profile>)"`). It must **lift** midtones
 (curves above 0.5, positive `eq` brightness), never darken: the June grade here used
 `brightness=-0.02` and made every video read dark. Recorded footage (terminal, screen
-capture) gets **no** grade: `finish.sh ... demo`.
+capture) gets **no** grade: `finish.sh ... demo`. A Remotion explainer gets no finish
+pass at all: its colours come from `src/brand.ts`, and the raw `--crf=10` render is the
+deliverable (a grade + deband re-encode left blotchy streaks on its flat navy, even with
+no grain; 2026-10-06).
 
 ## 5. Effects "restraint budget"
 
 | Effect | Allowed? | Ceiling |
 |---|---|---|
 | Banding fix (deband+dither) | **Required** | finish.sh's `deband` (both modes) |
-| Film grain (luma) | Motion graphics only | `GRAIN=6` default, `GRAIN=2` for explainers; never on terminal footage |
+| Film grain (luma) | Pillow motion graphics only | `GRAIN=6` default; never on terminal footage or Remotion explainers |
 | Vignette | Motion graphics only | `VIG=PI/16`. The angle runs opposite to intuition: a LARGER angle crushes the corners (`PI/5` darkened a whole 4K render). Test one frame before a full pass. |
 | Glow/bloom | Sparingly | one soft glow on the shield only, `gblur sigma≤18`, screen blend opacity ≤0.30 |
 | Chromatic aberration | Rarely | first ~4 frames only, `rgbashift` ≤2px; never sustained |

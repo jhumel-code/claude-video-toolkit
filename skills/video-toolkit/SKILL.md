@@ -92,6 +92,7 @@ script, writes the audio, and writes every section duration and sentence cue the
 use (`audioDur: NARRATION.<id>.dur`, reveals via `cue(id, n)`). Author `src/specs.tsx`. QA with
 `npx remotion still` first, then render `ExplainerWorking` (IntroA + sections, no outro).
 4K: `--scale=1.5 --crf=10 --concurrency=2`, in the background (about 30 min per 4 min).
+That render is the deliverable: no `finish.sh` pass (see Finishing).
 Detail: `references/13-remotion-diagrams.md` and the template README.
 
 ## Real Claude Code session
@@ -108,11 +109,16 @@ GRADE="$(python scripts/brand_config.py grade <p>)" bash scripts/finish.sh intro
 `python scripts/brand_intro.py intro mock` renders a 6-frame storyboard first. Detail:
 `references/04-brand-intro-and-banner.md`, `references/05-sound-design.md`.
 
-## Finishing (`finish.sh`, always last)
+## Finishing (`finish.sh`, last step for VHS and Pillow output)
 - `demo` mode for anything recorded (terminal, screen capture): deband only, crystal
   clear. The user rejected grain and vignette on narrated terminal footage.
-- `brand` mode for motion graphics: deband + the profile's grade + light grain + a soft
-  vignette. Explainers use `GRAIN=2`.
+- `brand` mode for Pillow motion graphics (brand intros, banners): deband + the
+  profile's grade + light grain + a soft vignette.
+- **Never finish a Remotion explainer.** Deliver the raw `--crf=10` render. Its flat navy
+  background is already band-free, and every finish pass made it worse: `GRAIN=2` left
+  visible grain, and even `GRAIN=0` (grade + deband + the `FAST=1` re-encode at CRF 18)
+  left blotchy streaks the user called a "weird texture" (2026-10-06). The grade
+  belongs in `src/brand.ts`.
 - Over ~2 minutes or at 4K pass `FAST=1`. Unknown modes are rejected.
 
 ## Long jobs

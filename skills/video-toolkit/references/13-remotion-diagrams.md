@@ -36,6 +36,13 @@ QA with `npx remotion still ... --scale=0.5`, then
 no outro: the default shape; `Explainer` adds the branded outro).
 4K: `--scale=1.5 --crf=10 --concurrency=2`, started in the background.
 
+**Deliver that render as is.** Do not run `finish.sh` on a Remotion explainer, in either
+mode. The CSS background is already band-free, so a finish pass only adds damage: on the
+2026-10-06 product overview, `GRAIN=2` put visible grain on the flat navy, and `GRAIN=0`
+(the grade + deband + a `FAST=1` CRF 18 re-encode) still left blotchy streaks the user
+called a "weird texture", while the raw `--crf=10` render was clean. Put colour decisions
+in `src/brand.ts` instead.
+
 ## Keeping the template current
 The live Trustabl project the template came from evolves; re-sync the engine files
 (`brand.ts`, `components.tsx`, `Section.tsx`, `Bookends.tsx`, `fonts.ts`, `network.tsx`,
