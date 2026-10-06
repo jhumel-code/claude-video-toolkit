@@ -69,6 +69,24 @@ tts-chatterbox/Scripts/python -m pip install chatterbox-tts   # weights (~3 GB) 
 Downloads: Kokoro ~355 MB; Chatterbox ~2.5 GB of PyTorch plus ~3 GB of weights. Override
 the location with `CVT_TTS_HOME`.
 
+## Re-transcribe after every re-voice
+
+`voice.py` transcribes every clip it voices with faster-whisper (`scripts/transcribe.py`,
+on the CPU unless `STT_DEVICE` says otherwise, cached by the clip's bytes). The word
+starts land in `narration.gen.ts` for `w()` reveals (`13-remotion-diagrams.md`), and every
+spot where the transcript departs from the script is printed:
+```
+  check: the script says "in to it,", whisper heard "intuit"
+```
+Kokoro at slower speeds runs some words together. At speed 0.85 on the 2026-10-06
+product overview, "signs in to it" came out as "intuit", "enforces" as "and forces", and
+"that's still" as "that still". Listen to each flagged spot. If the voice really blurred
+it, reword the line (different words, not a respelling) and re-voice. Any re-voice
+changes the audio, so the old transcript and every word time are stale: let `voice.py`
+re-transcribe, never reuse a transcript from an earlier take. Numbers, split compounds and
+pronounce-map respellings are not flagged, because whisper only spells those differently.
+`--no-words` skips the pass (and leaves those sections without `w()` timings).
+
 ## Choosing a voice (the audition recipe)
 
 You cannot hear audio, so the user picks. Voice the same passage (the real script, not a
