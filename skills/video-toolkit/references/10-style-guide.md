@@ -87,7 +87,7 @@ The WSL font is DejaVu Sans Mono (no JetBrains font is installed there).
 
 ## 8. Sound spec
 
-- **Voice:** the profile's `tts` block (Trustabl: Kokoro `af_heart`, speed 0.93; see
+- **Voice:** the profile's `tts` block (Trustabl: Kokoro `af_heart`, speed 0.85; see
   `14-narration-voice.md`). On edge-tts, an English-locked voice with the rate as one
   token (`--rate=-7%`). Never `*MultilingualNeural`. Pronounce coined words by
   **respelling the TTS input** ("Trustable") through the pronounce map; keep on-screen

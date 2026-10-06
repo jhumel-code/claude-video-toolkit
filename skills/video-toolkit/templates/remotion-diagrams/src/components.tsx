@@ -14,7 +14,7 @@ export const Bg: React.FC = () => (
 
 // ---- eased reveal: fade + slide-up (ease-out cubic) at frame `at` ----
 export const Reveal: React.FC<{ at: number; dur?: number; dy?: number; children: React.ReactNode }> =
-({ at, dur = 16, dy = 26, children }) => {
+({ at, dur = 20, dy = 26, children }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [at, at + K(dur)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
   return <div style={{ position: 'absolute', inset: 0, opacity: p, transform: `translateY(${(1 - p) * dy}px)` }}>{children}</div>;

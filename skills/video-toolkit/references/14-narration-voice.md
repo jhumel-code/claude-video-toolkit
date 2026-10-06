@@ -38,12 +38,20 @@ warnings and stopping on errors. The shipped v2 script drew 33 warnings; v3's dr
 ## Voices
 
 Every builder voices text sentence by sentence through `scripts/tts_engines.py`, joins
-the sentences with natural pauses (0.3 s inside a paragraph, 0.65 s between paragraphs),
-and caches each sentence, so editing one line re-voices only that line.
+the sentences with pauses, and caches each sentence, so editing one line re-voices only
+that line. The engine default is 0.3 s inside a paragraph and 0.65 s between paragraphs;
+a `tts` block's `pause` overrides it, and Trustabl's profile uses 0.55 s and 1.1 s.
+
+**Pacing (2026-10-06).** The user found the first cut of the product overview explainer
+too fast at Kokoro speed 0.93 with the default pauses, and accepted speed 0.85 with
+0.55 s / 1.1 s pauses. That is now the Trustabl profile's voice, and the Remotion
+template pairs it with a 2.5 s hold after each section's last word, 28-frame slides
+between sections and 20-frame reveals (`13-remotion-diagrams.md`). Slower Kokoro blurs
+some words, so check the transcript after every re-voice (below).
 
 | Engine | Voice used | Notes |
 |---|---|---|
-| `kokoro` (Trustabl's pick, 2026-09-29) | `af_heart`, speed 0.93 | Kokoro-82M, Apache 2.0, local on CPU, fast (a 6-minute explainer in 2 min), deterministic |
+| `kokoro` (Trustabl's pick, 2026-09-29) | `af_heart`, speed 0.85 (was 0.93 until 2026-10-06) | Kokoro-82M, Apache 2.0, local on CPU, fast (a 6-minute explainer in 2 min), deterministic |
 | `chatterbox` | default voice | Resemble AI, MIT, local on the GPU, the most expressive, seeded for repeatability. Its default voice runs fast (about 220 words/min): use `exaggeration` 0.3, `cfg_weight` 0.2 and `slow` 0.9. Output carries an inaudible Perth watermark |
 | `edge` | `en-US-AvaNeural`, rate -7% | edge-tts, needs the network, flattest delivery; the default when nothing else is set |
 
@@ -51,7 +59,7 @@ Set the voice as a `tts` block: in a vid.py/session_vid.py spec, in a template's
 `narration.json`, or in the brand profile (the fallback for both; Trustabl's profile sets
 the block below):
 ```json
-"tts": {"engine": "kokoro", "voice": "af_heart", "speed": 0.93}
+"tts": {"engine": "kokoro", "voice": "af_heart", "speed": 0.85, "pause": {"sentence": 0.55, "paragraph": 1.1}}
 ```
 `*MultilingualNeural` voices are refused everywhere (they code-switch on coined words).
 The pronounce map applies to every engine.

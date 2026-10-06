@@ -47,7 +47,8 @@ Paths below are relative to this skill's directory. Read the matching guide in
 3. **Native pixels.** Record terminals at the canvas size (gentape.py does, from the
    profile). The builders pad, never upscale or stretch, footage that fits the canvas.
 4. **The brand's voice** comes from the profile's `tts` block (Trustabl: Kokoro `af_heart`,
-   speed 0.93, chosen by ear on 2026-09-29; engines and setup in
+   chosen by ear on 2026-09-29, slowed on 2026-10-06 to speed 0.85 with 0.55 s / 1.1 s
+   sentence / paragraph pauses after the user found 0.93 too fast; engines and setup in
    `references/14-narration-voice.md`). edge-tts is the fallback and must be
    English-locked: `*MultilingualNeural` voices are refused because they code-switch on
    coined words, which respelling cannot fix.

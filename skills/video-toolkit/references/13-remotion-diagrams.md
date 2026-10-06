@@ -43,6 +43,15 @@ mode. The CSS background is already band-free, so a finish pass only adds damage
 called a "weird texture", while the raw `--crf=10` render was clean. Put colour decisions
 in `src/brand.ts` instead.
 
+## Pacing
+The template's defaults are the pace the user accepted on 2026-10-06 after calling the
+first product overview cut too fast: the brand voice at Kokoro speed 0.85 with 0.55 s /
+1.1 s sentence / paragraph pauses (`14-narration-voice.md`), a 2.5 s hold after each
+section's last word (`secFrames` in `Section.tsx`), 28-frame slides between sections
+(`XF` in `Root.tsx`), 20-frame reveals (`Reveal` in `components.tsx`), and a fade-out on
+the last scene of `ExplainerWorking`, which has no outro to end on. Speed these up only
+when the user asks.
+
 ## Keeping the template current
 The live Trustabl project the template came from evolves; re-sync the engine files
 (`brand.ts`, `components.tsx`, `Section.tsx`, `Bookends.tsx`, `fonts.ts`, `network.tsx`,

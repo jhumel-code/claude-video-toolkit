@@ -20,7 +20,8 @@ your own brand, see [`11-brand-profiles.md`](11-brand-profiles.md).
                "bg_deep":[0,9,15], "bg_lift":[2,33,40],
                "text":[247,249,247], "subtext":[150,166,178] },
   "grade": { ... },                    // finish.sh color grade (see 11-brand-profiles.md)
-  "tts": { "engine": "kokoro", "voice": "af_heart", "speed": 0.93 },
+  "tts": { "engine": "kokoro", "voice": "af_heart", "speed": 0.85,
+           "pause": { "sentence": 0.55, "paragraph": 1.1 } },
   "voice": "en-US-AvaNeural", "rate": "-7%",          // edge-tts fallback
   "pronounce": { "Trustabl": "Trustable" },
   "intro_clip": "assets/trustabl-intro.mp4",

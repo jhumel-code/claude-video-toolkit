@@ -22,7 +22,7 @@ wordmark/pills — that proves the engine is generic).
 | `palette.text` / `subtext` | [r,g,b] | `brand_intro.py` | wordmark / tagline |
 | `grade.curves_r/g/b` | string | `finish.sh` | ffmpeg `curves` control points |
 | `grade.eq` / `colorbalance` | string | `finish.sh` | ffmpeg filter args |
-| `tts` | object | `vid.py`, `session_vid.py`, `voice.py` | the narration voice: `{"engine": "kokoro", "voice": "af_heart", "speed": 0.93}` (engines in `14-narration-voice.md`); wins over the profile's `voice`/`rate` |
+| `tts` | object | `vid.py`, `session_vid.py`, `voice.py` | the narration voice: `{"engine": "kokoro", "voice": "af_heart", "speed": 0.85, "pause": {"sentence": 0.55, "paragraph": 1.1}}` (engines and pause defaults in `14-narration-voice.md`); wins over the profile's `voice`/`rate` |
 | `voice` | string | `vid.py`, `session_vid.py` | edge-tts voice when there is no `tts` block (English-locked; multilingual voices are refused) |
 | `rate` | string | `vid.py`, `session_vid.py` | edge-tts rate, e.g. `-7%` (default `+0%`) |
 | `pronounce` | map | `pronounce.py` → builders | respell coined words for TTS, merged over the shared `profiles/pronounce.json` (on-screen text stays correct) |

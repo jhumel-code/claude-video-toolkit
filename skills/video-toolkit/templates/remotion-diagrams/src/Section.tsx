@@ -5,7 +5,8 @@ import { FontLoader } from './fonts';
 import { FPS, K, W, H, CW, CH } from './brand';
 import type { Spec } from './specs';
 
-export const secFrames = (audioDur: number) => Math.round((0.5 + audioDur + 1.5) * FPS);
+// 0.5 s lead-in, then a 2.5 s hold after the last word so a scene can settle before it slides out
+export const secFrames = (audioDur: number) => Math.round((0.5 + audioDur + 2.5) * FPS);
 
 // fit the 16:10 design (W×H) into the 16:9 canvas (CW×CH) by height — uniform scale, no
 // distortion; the dot-paper Bg fills the side gutters so it reads as comfortable margin.

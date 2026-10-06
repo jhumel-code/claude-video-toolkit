@@ -1,6 +1,5 @@
 import React from 'react';
-import { Composition } from 'remotion';
-import { Easing } from 'remotion';
+import { AbsoluteFill, Composition, Easing, interpolate, useCurrentFrame } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { fade } from '@remotion/transitions/fade';
@@ -10,7 +9,14 @@ import { SPECS } from './specs';
 import { Spof, spofFrames } from './Spof';
 import { FPS, K, CW, CH } from './brand';
 
-const XF = K(22); // slide-transition frames between sections (no same-position header overlap)
+const XF = K(28); // slide-transition frames between sections (no same-position header overlap)
+
+// The working cut has no outro, so its last scene fades out instead of hard-cutting at the end.
+const FadeOut: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [dur - K(40), dur - K(4)], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
+  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
+};
 
 type Item = { key: string; node: React.ReactNode; dur: number };
 
@@ -22,7 +28,8 @@ const ITEMS: Item[] = [
 ];
 // The default for new videos: same intro + sections, no branded outro (the video ends
 // on its last section).
-const WORKING_ITEMS = ITEMS.slice(0, -1);
+const WORKING_ITEMS = ITEMS.slice(0, -1).map((it, i, all) =>
+  i === all.length - 1 ? { ...it, node: <FadeOut dur={it.dur}>{it.node}</FadeOut> } : it);
 
 // One transition series: soft fade at the bookend edges, slide between content sections
 // (a fade() between content sections superimposes their same-position headers).
