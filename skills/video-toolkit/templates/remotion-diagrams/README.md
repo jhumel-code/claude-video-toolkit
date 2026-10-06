@@ -56,14 +56,25 @@ skin (same token names in `src/brand.ts`); anything else throws.
    sentences, contractions, one list at most, and name each thing just before it appears.
 2. Voice it: `python <toolkit>/scripts/voice.py .` lints the script, voices every sentence
    (engine and voice from `narration.json`'s `tts`, else the brand profile), writes
-   `public/audio/*.mp3`, and writes `src/narration.gen.ts` with each section's exact
-   duration and sentence start times. Re-run it after any edit; unchanged sentences come
-   from the cache. `--only scan,opa` re-voices just those sections.
+   `public/audio/*.mp3`, transcribes each clip with faster-whisper, and writes
+   `src/narration.gen.ts` with each section's exact duration, sentence starts and word
+   starts. It prints every spot where the voice said something other than the script
+   ("check: the script says ..."): listen, reword the line if the voice blurred it, and
+   re-voice. Re-run it after any edit; unchanged sentences come from the cache.
+   `--only scan,opa` re-voices just those sections.
 3. Edit `src/specs.tsx`, one `Spec` per section. `audioDur: NARRATION.<id>.dur` sets the
-   section length. Tie reveals to what's being said with `cue(id, n, frac)` (the start of
-   sentence n, plus a fraction of it): `focalAt: cue('contract', 0, 0.75)` for the focal
-   group, `atSec: cue('scan', 5)` for any other group. Groups without one spread out
-   evenly and finish by ~80% of the voiceover. Never type a duration by hand.
+   section length. Pin every reveal to the words that name it with
+   `w(id, phrase, nth = 0, delay = 0.15)`: the start of the phrase's last word plus
+   `delay`, from the voiceover's own transcript. `focalAt: w('contract', 'called the
+   contract')` for the focal group, `atSec: w('scan', 'readiness score')` for any other.
+   Write the phrase as whisper heard it (the words are in `narration.timing.json`;
+   respelled words appear respelled, numbers often as digits, so prefer plain words),
+   don't end it on the first word of a sentence (whisper can place a word that follows
+   a pause up to half a second off), and pass `nth` for a repeated phrase. `w()` throws when the phrase is not in the voiceover, so a
+   re-voice that loses a phrase fails the render instead of mistiming it.
+   `cue(id, n, frac)` (the start of sentence n) is there for sentence-level timing.
+   Groups with neither spread out evenly and finish by ~80% of the voiceover. Never type
+   a duration by hand.
 4. Put logos in `public/logos/<name>.png`. Brand colors/fonts live in `src/brand.ts`.
    No em dashes in on-screen text.
 5. `Root.tsx` registers each section plus the `Explainer` / `ExplainerWorking` chains

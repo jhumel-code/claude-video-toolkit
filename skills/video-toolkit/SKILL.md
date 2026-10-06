@@ -89,8 +89,10 @@ bash scripts/finish.sh out/joined.mp4 final.mp4 demo
 ## Explainer video (Remotion)
 Copy `templates/remotion-diagrams/` (Headway v3), `npm install`, write the script in
 `narration.json`, and voice it with `python scripts/voice.py <project>`: it lints the
-script, writes the audio, and writes every section duration and sentence cue the specs
-use (`audioDur: NARRATION.<id>.dur`, reveals via `cue(id, n)`). Author `src/specs.tsx`. QA with
+script, writes the audio, transcribes it, and writes every section duration and word time
+the specs use (`audioDur: NARRATION.<id>.dur`, reveals pinned to the word that names them
+via `w(id, phrase)`). Read its "check:" lines: slow Kokoro blurs some words, so reword
+those lines and re-voice. Author `src/specs.tsx`. QA with
 `npx remotion still` first, then render `ExplainerWorking` (IntroA + sections, no outro).
 4K: `--scale=1.5 --crf=10 --concurrency=2`, in the background (about 30 min per 4 min).
 That render is the deliverable: no `finish.sh` pass (see Finishing).

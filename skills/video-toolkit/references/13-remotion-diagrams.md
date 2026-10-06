@@ -30,7 +30,8 @@ animation; use Pillow when you want zero extra dependencies.
 ## Workflow
 See `templates/remotion-diagrams/README.md`. In short: write the script in
 `narration.json`, run `python scripts/voice.py <project>` (audio + `narration.gen.ts`
-with every duration and sentence cue), edit `src/specs.tsx`,
+with every duration, sentence cue and word start), edit `src/specs.tsx` with every
+reveal pinned to the words that name it (`atSec: w('scan', 'readiness score')`),
 QA with `npx remotion still ... --scale=0.5`, then
 `npx remotion render src/index.ts ExplainerWorking out/explainer.mp4` (IntroA + sections,
 no outro: the default shape; `Explainer` adds the branded outro).
@@ -70,8 +71,10 @@ original light skin (`REMOTION_SKIN=light`); any other value throws. Bookends:
 The template is versioned by codename + git tag; the directory at HEAD is the
 default. **Headway (v3, default)** (`template/headway-v3`) = Slipstream plus narration as
 data: `narration.json` voiced by `scripts/voice.py`, which writes `narration.gen.ts` so
-`audioDur` and every reveal (`cue(id, n, frac)`) follow the measured audio (see
-`14-narration-voice.md`). **Slipstream (v2)** (`template/slipstream-v2.1`, with the
+`audioDur` and every reveal follow the measured audio (see `14-narration-voice.md`).
+Since 2026-10-06 reveals pin to words, `w(id, phrase)`, from a whisper transcript of the
+voiced clip (promoted from the product overview project's `gen_words.py`); sentence
+cues, `cue(id, n, frac)`, remain for coarser timing. **Slipstream (v2)** (`template/slipstream-v2.1`, with the
 2026-09-29 fixes; `template/slipstream-v2`) = everything below with hand-typed timings.
 **Harbor (v1)** = the reveal-only Section/spec model before the network primitives
 (`template/harbor-v1`).

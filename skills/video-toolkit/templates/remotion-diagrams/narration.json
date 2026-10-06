@@ -3,7 +3,11 @@
  "tts": {
   "engine": "kokoro",
   "voice": "af_heart",
-  "speed": 0.93
+  "speed": 0.85,
+  "pause": {
+   "sentence": 0.55,
+   "paragraph": 1.1
+  }
  },
  "sections": [
   {
