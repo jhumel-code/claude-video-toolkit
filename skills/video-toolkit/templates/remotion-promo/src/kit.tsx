@@ -134,7 +134,9 @@ export type PlaneSpec = {
 const planeSize = (crop?: Crop) => ({ w: crop ? crop.w * crop.s : 1600, h: crop ? crop.h * crop.s : 900 });
 
 // Where a point (px, py, lifted by pz) on a Plane lands in the scene, with the same projection
-// the browser applies. Aim the Tour with it instead of measuring stills.
+// the browser applies. Aim the Tour with it instead of measuring stills. It gives the plane's
+// resting pose: `enter` offsets (spent by the time the camera arrives) are left out. With a
+// crop, px and py are in the shown image's px (crop size times s), like the plane's children.
 export const planePoint = (p: PlaneSpec, px: number, py: number, pz = 0) => {
   const { w, h } = planeSize(p.crop);
   const [ox, oy] = (p.porigin ?? '35% 45%').split(' ').map((v, i) => (parseFloat(v) / 100) * (i ? h : w));

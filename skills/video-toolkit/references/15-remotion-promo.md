@@ -53,8 +53,8 @@ over 60% of the runtime has no large motion.
 | `Backdrop` | Navy base, two slow glows, a faint dot grid. Rendered once under every scene, so cuts never flash. |
 | `Tour` | The camera. `shots: {at, x, y, s, d}[]` frames layout point (x, y) at zoom s, arriving at frame `at` after a `d`-frame ease-in-out. `creep` (zoom per second) and `sway` keep it alive between shots. Shots must not overlap. |
 | `Words` | Kinetic type: segments with `accent` (serif italic) and `br`, each word springing up in turn. |
-| `Plane` | A screen on a 3D plane: `PlaneSpec` (x, y, scale, rx, ry, crop, persp, porigin) plus an `enter` spring. Children sit in the screen's CSS px. |
-| `planePoint(spec, x, y, z)` | Where a point on the plane lands in the layout, using the browser's projection (rotateX, then rotateY, then perspective, then the outer scale). Checked against a rendered frame: within 1 px. Aim `Tour` shots with it. |
+| `Plane` | A screen on a 3D plane: `PlaneSpec` (x, y, scale, rx, ry, crop, persp, porigin) plus an `enter` spring. Children sit in the shown image's px: the screen's CSS px, or with a `crop`, the crop's px times its `s`. |
+| `planePoint(spec, x, y, z)` | Where a point on the plane lands in the layout, using the browser's projection (rotateX, then rotateY, then perspective, then the outer scale), in the same px as the children. It gives the resting pose, without the `enter` offsets. Checked against a rendered frame: within 1 px. Aim `Tour` shots with it. |
 | `Ring` | Draws itself around a box (SVG dash offset), then glows. |
 | `Lift` | Springs a callout off the plane toward the viewer (`translateZ`). |
 | `Leader` | A connector that grows from a field to its callout. |

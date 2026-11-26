@@ -137,7 +137,8 @@ const End: React.FC<{ dur: number }> = () => {
   );
 };
 
-// The film, in order. `hold` is how long a scene stays after its line ends (frames).
+// The film, in order. `hold` is how long a scene stays after its line ends (frames); keep it
+// at least 12, the push-through transition's length, so the cut never clips a line.
 export const SCENES: { id: string; Scene: React.FC<{ dur: number }>; hold: number }[] = [
   { id: 'hook', Scene: Hook, hold: 16 },
   { id: 'tour', Scene: TourScene, hold: 30 },

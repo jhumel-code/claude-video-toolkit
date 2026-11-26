@@ -10,6 +10,8 @@ held screen. Agency SaaS promos measured 8 to 38% still; narrated explainers 86 
 --fps samples at that rate (default: the video's own); compare videos at the same rate, since
 wider gaps read more motion. --max-still exits 1 when the still share is over it.
 """
+from __future__ import annotations
+
 import argparse
 import json
 import re
