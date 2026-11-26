@@ -1,0 +1,10 @@
+{
+  "_comment": "One line per scene, keyed by the scene id in src/scenes.tsx. Voice it with: python scripts/promo_voice.py <this project>. tts overrides the brand profile's voice; promos run faster than explainers.",
+  "brand": "trustabl",
+  "tts": {"engine": "kokoro", "voice": "af_heart", "speed": 0.95, "pause": {"sentence": 0.35, "paragraph": 0.6}},
+  "lines": {
+    "hook": "Product promos, written as code. Every frame is a function of time.",
+    "tour": "Drop in a real screen, and the camera tours each field as the voice names it, like this total, and this status.",
+    "end": "Then render it, check the motion, and ship."
+  }
+}

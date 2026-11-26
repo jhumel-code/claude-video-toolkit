@@ -1,0 +1,26 @@
+{
+  "name": "remotion-promo",
+  "version": "1.0.0",
+  "description": "Remotion promo template: real screens on 3D planes, a touring camera, kinetic type, scenes timed to the voice",
+  "scripts": {
+    "studio": "npx remotion studio src/index.ts",
+    "render": "npx remotion render src/index.ts Promo out/promo.mp4 --concurrency=2 --crf=16",
+    "render:4k": "npx remotion render src/index.ts Promo out/promo_4k.mp4 --scale=2 --crf=12 --concurrency=2",
+    "stills": "node src/stills.mjs out",
+    "loudnorm": "ffmpeg -y -i out/promo.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/promo-final.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.425",
+    "@remotion/cli": "4.0.425",
+    "@remotion/renderer": "4.0.425",
+    "@remotion/transitions": "4.0.425",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "4.0.425"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.0.0"
+  }
+}

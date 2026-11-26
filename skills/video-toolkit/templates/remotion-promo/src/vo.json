@@ -1,0 +1,34 @@
+{
+  "hook": {
+    "text": "Product promos, written as code. Every frame is a function of time.",
+    "dur": 4.361,
+    "starts": [
+      0.0,
+      2.441
+    ],
+    "durs": [
+      2.091,
+      1.92
+    ]
+  },
+  "tour": {
+    "text": "Drop in a real screen, and the camera tours each field as the voice names it, like this total, and this status.",
+    "dur": 6.656,
+    "starts": [
+      0.0
+    ],
+    "durs": [
+      6.656
+    ]
+  },
+  "end": {
+    "text": "Then render it, check the motion, and ship.",
+    "dur": 2.411,
+    "starts": [
+      0.0
+    ],
+    "durs": [
+      2.411
+    ]
+  }
+}

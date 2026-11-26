@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- The example's screen: a plain orders dashboard, 1600x900 CSS px. Render it at 2x with
+     scripts/promo_screen.sh to public/screens/dashboard.png. A real promo replaces this with
+     2x captures of the product. Field boxes the example scene aims at:
+       Total card     264,150  300x120
+       Delayed chip  1124,566  120x32  (order 1045) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Geist'; src: url('../public/fonts/Geist.ttf'); font-weight: 100 900; }
+html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; background: #0F1117; font-family: 'Geist', sans-serif; color: #F0F1F5; }
+.side { position: absolute; left: 0; top: 0; width: 236px; height: 900px; background: #0B0D13; border-right: 1px solid #222536; }
+.brand { position: absolute; left: 24px; top: 28px; font-size: 18px; font-weight: 600; letter-spacing: 0.02em; }
+.nav { position: absolute; left: 12px; top: 92px; width: 212px; }
+.nav div { height: 40px; line-height: 40px; padding-left: 14px; border-radius: 8px; font-size: 15px; color: #9899A8; }
+.nav .on { background: #1A1D27; color: #F0F1F5; }
+h1 { position: absolute; left: 264px; top: 40px; margin: 0; font-size: 30px; font-weight: 600; }
+.sub { position: absolute; left: 264px; top: 86px; font-size: 15px; color: #9899A8; }
+.card { position: absolute; top: 150px; width: 300px; height: 120px; box-sizing: border-box; padding: 22px 24px; background: #13151D; border: 1px solid #222536; border-radius: 15px; }
+.card .k { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #88899D; }
+.card .v { margin-top: 14px; font-size: 32px; font-weight: 600; }
+.ok { color: #4ADE80; }
+.table { position: absolute; left: 264px; top: 310px; width: 1272px; height: 368px; background: #13151D; border: 1px solid #222536; border-radius: 12px; overflow: hidden; }
+.row { position: absolute; left: 0; width: 1272px; height: 64px; border-top: 1px solid #222536; font-size: 15px; }
+.head { top: 0; height: 48px; border-top: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #88899D; }
+.row span { position: absolute; top: 22px; }
+.head span { top: 18px; }
+.c1 { left: 24px; } .c2 { left: 240px; } .c3 { left: 460px; } .c4 { left: 640px; } .c5 { left: 860px; }
+.chip { position: absolute; left: 860px; top: 16px; width: 120px; height: 32px; line-height: 32px; text-align: center; border-radius: 9999px; font-size: 13px; font-weight: 600; }
+.shipped { color: #4ADE80; background: #0C1F12; }
+.packing { color: #60A5FA; background: #0F1E3D; }
+.delayed { color: #FBBF24; background: #1C160A; }
+</style>
+</head>
+<body>
+<div class="side">
+  <div class="brand">Northwind</div>
+  <div class="nav"><div>Overview</div><div class="on">Orders</div><div>Customers</div><div>Reports</div><div>Settings</div></div>
+</div>
+<h1>Orders</h1>
+<div class="sub">This week, across every region.</div>
+<div class="card" style="left: 264px;"><div class="k">TOTAL</div><div class="v">$48,210</div></div>
+<div class="card" style="left: 588px;"><div class="k">ORDERS</div><div class="v">1,284</div></div>
+<div class="card" style="left: 912px;"><div class="k">REFUNDS</div><div class="v">12</div></div>
+<div class="card" style="left: 1236px;"><div class="k">STATUS</div><div class="v ok">On track</div></div>
+<div class="table">
+  <div class="row head"><span class="c1">ORDER</span><span class="c2">REGION</span><span class="c3">ITEMS</span><span class="c4">TOTAL</span><span class="c5">STATUS</span></div>
+  <div class="row" style="top: 48px;"><span class="c1">1042</span><span class="c2">North</span><span class="c3">3</span><span class="c4">$1,240</span><div class="chip shipped">Shipped</div></div>
+  <div class="row" style="top: 112px;"><span class="c1">1043</span><span class="c2">East</span><span class="c3">1</span><span class="c4">$310</span><div class="chip packing">Packing</div></div>
+  <div class="row" style="top: 176px;"><span class="c1">1044</span><span class="c2">West</span><span class="c3">5</span><span class="c4">$2,980</span><div class="chip shipped">Shipped</div></div>
+  <div class="row" style="top: 240px;"><span class="c1">1045</span><span class="c2">South</span><span class="c3">2</span><span class="c4">$640</span><div class="chip delayed">Delayed</div></div>
+  <div class="row" style="top: 304px;"><span class="c1">1046</span><span class="c2">North</span><span class="c3">4</span><span class="c4">$1,710</span><div class="chip shipped">Shipped</div></div>
+</div>
+</body>
+</html>
