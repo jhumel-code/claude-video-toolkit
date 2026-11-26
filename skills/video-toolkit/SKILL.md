@@ -102,6 +102,21 @@ the tags must read yuv420p / tv / bt709 and the background must decode to the br
 Keep the faint dot grid in `Bg`: the user wants it.
 Detail: `references/13-remotion-diagrams.md` and the template README.
 
+## Promo video (Remotion)
+For a 30 to 60 second product promo, copy `templates/remotion-promo/`: real screens on
+tilted 3D planes, a camera that tours each field as the voice names it, kinetic type, one
+continuous backdrop. Write one line per scene in `narration.json` and voice it with
+`python scripts/promo_voice.py <project>` (lints, voices with the brand's pronounce map,
+writes `public/vo/*.mp3` and `src/vo.json`); `cue(id, phrase)` times every reveal and
+camera stop to the words. Capture screens at 1600x900, deviceScaleFactor 2
+(`scripts/promo_screen.sh` renders mocked HTML screens) and aim the camera with
+`planePoint()`, never by measuring stills. QA with `npm run stills`, render with
+`npm run render`, then gate on `python scripts/motion_check.py out/promo.mp4 --fps 15
+--max-still 0.6` (promos keep moving; explainers sit at 86 to 93% still) and bring the
+voice to -16 LUFS with `npm run loudnorm` (video copied, no `finish.sh`). Promo voice runs
+faster than explainers: Kokoro `af_heart` at 0.95. Never commit unreleased product screens
+to this public repo. Detail: `references/15-remotion-promo.md` and the template README.
+
 ## Real Claude Code session
 VHS drives `claude` in WSL; `session_vid.py` re-paces the long take from a scenes spec
 (`templates/session.example.json`). Detail: `references/03-recording-claude-sessions.md`.
@@ -147,7 +162,7 @@ Detail: `references/12-self-review.md`.
 `references/`: 01 pipeline · 02 terminal-demo-factory · 03 recording-claude-sessions ·
 04 brand-intro-and-banner · 05 sound-design · 06 voice-models · 07 environment-and-gotchas ·
 08 research-report · 09 improvement-plan (historical) · 10 style-guide · 11 brand-profiles ·
-12 self-review · 13 remotion-diagrams · 14 narration-voice · brand.md.
+12 self-review · 13 remotion-diagrams · 14 narration-voice · 15 remotion-promo · brand.md.
 
 ## Default template
 `templates/remotion-diagrams/` is the default starting point for any brand/product
@@ -155,7 +170,8 @@ explainer: the Trustabl Artifacts Explainer system (IntroA bookend, navy `src/br
 tokens, Instrument Serif + Geist, one accent-tint focal node per figure, `slide()`
 between sections; `fade()` superimposes same-position headers, so bookend edges only).
 Improve this template rather than forking it ad hoc; add new templates beside it
-(`templates/<name>/`) for new video shapes and products.
+(`templates/<name>/`) for new video shapes and products. Short promos start from
+`templates/remotion-promo/` instead (see Promo video).
 
 Template versions are code-named and git-tagged (`template/<codename>-vN`); the
 directory at HEAD is always the default:
