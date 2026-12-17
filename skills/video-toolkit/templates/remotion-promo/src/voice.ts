@@ -8,10 +8,14 @@ export const VOICE = vo as Record<string, VO>;
 // Frames before the voice starts in each scene (the scene settles, then the line begins).
 export const LEAD = 8;
 
+// tts_engines.SENTENCE_END: a space after . ! or ?, except after a dotted abbreviation
+// (A.I., e.g.) when the next word starts lowercase, as in "the A.I. agents".
+const SENTENCE_END = /(?<=[.!?])(?!(?<=\b[A-Za-z]\.[A-Za-z]\.)\s+[a-z])\s+/;
+
 // Sentences exactly as tts_engines.split_sentences cuts them (paragraphs on blank lines, then
-// a space after . ! or ?), so the index lines up with vo.json's starts and durs.
+// SENTENCE_END), so the index lines up with vo.json's starts and durs.
 const sentencesOf = (text: string) => text.trim().split(/\n\s*\n/)
-  .flatMap((p) => p.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/))
+  .flatMap((p) => p.replace(/\s+/g, ' ').trim().split(SENTENCE_END))
   .filter(Boolean);
 
 // The scene frame at which a phrase is spoken, from its place in its sentence.

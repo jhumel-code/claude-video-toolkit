@@ -23,12 +23,16 @@ RUNNERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "engines")
 DEFAULT_PAUSE = {"sentence": 0.3, "paragraph": 0.65}
 SETUP = "see references/14-narration-voice.md (engine setup)"
 VOICE_KEYS = ("engine", "voice", "speed", "rate", "exaggeration", "cfg_weight", "slow", "seed")
+# A sentence ends at . ! or ? and a space, except after a dotted abbreviation (A.I., e.g.,
+# U.S.: single letters, each with a period) when the next word starts lowercase, as in
+# "the A.I. agents". templates/remotion-promo/src/voice.ts cuts cues with the same regex.
+SENTENCE_END = re.compile(r"(?<=[.!?])(?!(?<=\b[A-Za-z]\.[A-Za-z]\.)\s+[a-z])\s+")
 
 
 def split_sentences(text):
     """Paragraphs (blank-line separated) of sentences; single newlines are just spaces."""
     paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", text.strip())]
-    return [[s for s in re.split(r"(?<=[.!?])\s+", p) if s] for p in paras if p]
+    return [[s for s in SENTENCE_END.split(p) if s] for p in paras if p]
 
 
 def layout(durs_by_para, sentence, paragraph):

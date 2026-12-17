@@ -13,6 +13,19 @@ def test_split_ignores_single_newlines_inside_a_paragraph():
     assert split_sentences("One two\nthree. Four.") == [["One two three.", "Four."]]
 
 
+def test_split_keeps_a_dotted_abbreviation_before_a_lowercase_word():
+    assert split_sentences("It finds the A.I. agents your company runs. Then it reports.") == [
+        ["It finds the A.I. agents your company runs.", "Then it reports."]]
+
+
+def test_split_keeps_e_g_inside_its_sentence():
+    assert split_sentences("Name each thing, e.g. this one.") == [["Name each thing, e.g. this one."]]
+
+
+def test_split_still_ends_a_sentence_at_an_abbreviation_before_a_capital():
+    assert split_sentences("It ships in the U.S. Then it grows.") == [["It ships in the U.S.", "Then it grows."]]
+
+
 def test_layout_starts_include_pauses():
     starts, total = layout([[1.0, 2.0], [3.0]], sentence=0.3, paragraph=0.65)
     assert starts == [0.0, 1.3, 3.95]

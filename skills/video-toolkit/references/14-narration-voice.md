@@ -64,6 +64,15 @@ the block below):
 `*MultilingualNeural` voices are refused everywhere (they code-switch on coined words).
 The pronounce map applies to every engine.
 
+Write acronyms without periods. kokoro-onnx keeps every period as a stop, so "A.I." comes
+out with a stop after each letter (`ˈeɪ.ˈaɪ.`). For Kokoro write "A-I", the user's pick by
+ear (2026-12-17): the letters run together with no stop (`ˈeɪaɪ`). `narration_lint.py`
+warns on any dotted abbreviation, and the sentence split never cuts after one when the
+next word starts lowercase ("the A.I. agents"); a capital or a digit after it still ends
+the sentence. Chatterbox is the exception: the user picked "A.I." by ear there
+(2026-12-09), so a Chatterbox project respells AI in its own map, never in the shared one,
+which every engine uses.
+
 ### Engine setup (one time, Windows; engines live under `~/.claude-video-toolkit/`)
 ```bash
 B=~/.claude-video-toolkit && mkdir -p $B/models/kokoro && cd $B
